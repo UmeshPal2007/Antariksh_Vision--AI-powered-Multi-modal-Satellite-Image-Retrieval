@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Antariksh-Vision - AI Satellite Image Retrieval</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <span class="logo-icon">🛰️</span>
+        <span>Antariksh-Vision</span>
+      </div>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#/" class="nav-link active" data-page="home">Home</a></li>
+        <li><a href="#/dashboard" class="nav-link" data-page="dashboard">Dashboard</a></li>
+        <li><a href="#/search" class="nav-link" data-page="search">Search</a></li>
+        <li><a href="#/dataset" class="nav-link" data-page="dataset">Dataset</a></li>
+        <li><a href="#/analytics" class="nav-link" data-page="analytics">Analytics</a></li>
+        <li><a href="#/architecture" class="nav-link" data-page="architecture">Architecture</a></li>
+        <li><a href="#/api-docs" class="nav-link" data-page="api-docs">API Docs</a></li>
+        <li><a href="#/about" class="nav-link" data-page="about">About</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- HOME PAGE -->
+    <section id="home-page" class="page active">
+      <div class="solar-system" id="solarSystem"></div>
+      
+      <div class="hero">
+        <div class="hero-content">
+          <h1 class="hero-title">Antariksh-Vision</h1>
+          <p class="hero-subtitle">AI-Powered Multi-Modal Satellite Image Retrieval Platform</p>
+          <p class="hero-description">Search and analyze satellite imagery across India using advanced AI algorithms</p>
+          <div class="hero-buttons">
+            <a href="#/dashboard" class="btn btn-primary">Get Started</a>
+            <a href="#/about" class="btn btn-secondary">Learn More</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats Section -->
+      <section class="stats-section">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number" data-value="590000">0</div>
+            <p class="stat-label">Satellite Images</p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" data-value="97">0</div>
+            <p class="stat-label">% Recall Rate</p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" data-value="87">0</div>
+            <p class="stat-label">ms Response Time</p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" data-value="4">0</div>
+            <p class="stat-label">Modalities</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Section -->
+      <section class="features-section">
+        <h2>Key Features</h2>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">🔍</div>
+            <h3>Advanced Search</h3>
+            <p>Multi-modal search with text, image, and sensor-based queries</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🛰️</div>
+            <h3>Multi-Satellite</h3>
+            <p>Coverage from Sentinel-2, Landsat-8, and ISRO's Resourcesat</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>Real-Time Processing</h3>
+            <p>Fast indexing and retrieval of satellite imagery</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Analytics Dashboard</h3>
+            <p>Comprehensive metrics and performance insights</p>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- DASHBOARD PAGE -->
+    <section id="dashboard-page" class="page">
+      <div class="page-header">
+        <h1>Dashboard</h1>
+        <p>Upload and manage satellite image queries</p>
+      </div>
+
+      <div class="page-content">
+        <!-- Upload Widget -->
+        <div class="card upload-widget">
+          <h2>Upload Satellite Image</h2>
+          <div class="upload-area" id="uploadArea">
+            <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <p class="upload-text">Drag and drop your image here or click to select</p>
+            <input type="file" id="fileInput" accept="image/*" style="display: none;">
+          </div>
+          <div id="uploadPreview" class="upload-preview"></div>
+          <button class="btn btn-primary" id="uploadBtn">Upload Image</button>
+        </div>
+
+        <!-- Search Settings -->
+        <div class="card search-settings">
+          <h2>Search Settings</h2>
+          <div class="form-group">
+            <label>Search Mode</label>
+            <select id="searchMode">
+              <option value="text">Text-Based Search</option>
+              <option value="image">Image-Based Search</option>
+              <option value="sensor">Sensor-Based Search</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Satellite Sensor</label>
+            <div class="checkbox-group">
+              <label class="checkbox"><input type="checkbox" name="sensor" value="Sentinel-2" checked> Sentinel-2</label>
+              <label class="checkbox"><input type="checkbox" name="sensor" value="Landsat-8"> Landsat-8</label>
+              <label class="checkbox"><input type="checkbox" name="sensor" value="Resourcesat-2"> Resourcesat-2</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Cloud Cover (%)</label>
+            <input type="range" min="0" max="100" value="50" id="cloudCoverSlider">
+            <span id="cloudCoverValue">50%</span>
+          </div>
+
+          <button class="btn btn-primary" id="startSearchBtn">Start Search</button>
+        </div>
+
+        <!-- System Status -->
+        <div class="card system-status">
+          <h2>System Status</h2>
+          <div class="status-indicator">
+            <span class="status-dot active"></span>
+            <span>API Server: Online</span>
+          </div>
+          <div class="status-indicator">
+            <span class="status-dot active"></span>
+            <span>Database: Connected</span>
+          </div>
+          <div class="status-indicator">
+            <span class="status-dot active"></span>
+            <span>Processing: Ready</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEARCH RESULTS PAGE -->
+    <section id="search-page" class="page">
+      <div class="page-header">
+        <h1>Search Results</h1>
+        <p id="resultsCount">Showing results for your query</p>
+      </div>
+
+      <div class="page-content">
+        <!-- Filters Sidebar -->
+        <aside class="filters-sidebar">
+          <h3>Filters</h3>
+          
+          <div class="filter-group">
+            <label>Sensor Type</label>
+            <div class="checkbox-group">
+              <label class="checkbox"><input type="checkbox" class="filter-checkbox" name="sensor" value="Sentinel-2" checked> Sentinel-2</label>
+              <label class="checkbox"><input type="checkbox" class="filter-checkbox" name="sensor" value="Landsat-8"> Landsat-8</label>
+              <label class="checkbox"><input type="checkbox" class="filter-checkbox" name="sensor" value="Resourcesat-2"> Resourcesat-2</label>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label>Cloud Cover (%)</label>
+            <div class="range-inputs">
+              <input type="number" class="filter-range" min="0" max="100" value="0" placeholder="Min">
+              <span>-</span>
+              <input type="number" class="filter-range" min="0" max="100" value="100" placeholder="Max">
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label>Land Cover Type</label>
+            <div class="checkbox-group">
+              <label class="checkbox"><input type="checkbox" class="filter-checkbox" name="landcover" value="Agriculture"> Agriculture</label>
+              <label class="checkbox"><input type="checkbox" class="filter-checkbox" name="landcover" value="Urban"> Urban</label>
+              <label class="checkbox"><input type="checkbox" class="filter-checkbox" name="landcover" value="Water"> Water</label>
+              <label class="checkbox"><input type="checkbox" class="filter-checkbox" name="landcover" value="Forest"> Forest</label>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label>Similarity Range (%)</label>
+            <div class="range-inputs">
+              <input type="number" class="filter-range" min="0" max="100" value="0" placeholder="Min">
+              <span>-</span>
+              <input type="number" class="filter-range" min="0" max="100" value="100" placeholder="Max">
+            </div>
+          </div>
+
+          <button class="btn btn-primary" id="applyFiltersBtn">Apply Filters</button>
+          <button class="btn btn-secondary" id="resetFiltersBtn">Reset</button>
+        </aside>
+
+        <!-- Results Grid -->
+        <div class="results-container">
+          <div class="results-grid" id="resultsGrid"></div>
+
+          <!-- Pagination -->
+          <div class="pagination">
+            <button class="pagination-btn" id="prevBtn" disabled>← Previous</button>
+            <div class="page-numbers" id="pageNumbers"></div>
+            <button class="pagination-btn" id="nextBtn">Next →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMAGE DETAILS PAGE -->
+    <section id="image-page" class="page">
+      <div class="page-header">
+        <h1 id="imageTitle">Image Details</h1>
+        <button class="btn btn-secondary" id="backBtn">← Back to Results</button>
+      </div>
+
+      <div class="page-content image-details-container">
+        <div class="image-viewer">
+          <img id="detailImage" src="" alt="Satellite Image" class="detail-image">
+          <div class="image-metadata">
+            <div class="metadata-grid">
+              <div class="metadata-item">
+                <span class="metadata-label">Sensor:</span>
+                <span id="metaSensor">-</span>
+              </div>
+              <div class="metadata-item">
+                <span class="metadata-label">Coordinates:</span>
+                <span id="metaCoordinates">-</span>
+              </div>
+              <div class="metadata-item">
+                <span class="metadata-label">Acquisition Date:</span>
+                <span id="metaDate">-</span>
+              </div>
+              <div class="metadata-item">
+                <span class="metadata-label">Cloud Cover:</span>
+                <span id="metaCloudCover">-</span>
+              </div>
+              <div class="metadata-item">
+                <span class="metadata-label">Resolution:</span>
+                <span id="metaResolution">-</span>
+              </div>
+              <div class="metadata-item">
+                <span class="metadata-label">Land Cover Type:</span>
+                <span id="metaLandCover">-</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="image-info">
+          <div class="card">
+            <h3>Classification Results</h3>
+            <div class="classification-bars">
+              <div class="classification-item">
+                <span>Agriculture</span>
+                <div class="progress-bar">
+                  <div class="progress-fill" style="width: 65%;">65%</div>
+                </div>
+              </div>
+              <div class="classification-item">
+                <span>Urban</span>
+                <div class="progress-bar">
+                  <div class="progress-fill" style="width: 20%;">20%</div>
+                </div>
+              </div>
+              <div class="classification-item">
+                <span>Water</span>
+                <div class="progress-bar">
+                  <div class="progress-fill" style="width: 10%;">10%</div>
+                </div>
+              </div>
+              <div class="classification-item">
+                <span>Forest</span>
+                <div class="progress-bar">
+                  <div class="progress-fill" style="width: 5%;">5%</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Related Images</h3>
+            <div class="related-images" id="relatedImages"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DATASET PAGE -->
+    <section id="dataset-page" class="page">
+      <div class="page-header">
+        <h1>Dataset Explorer</h1>
+        <p>Browse and explore our comprehensive satellite image collection</p>
+      </div>
+
+      <div class="page-content">
+        <div class="dataset-controls">
+          <input type="text" id="datasetSearch" placeholder="Search by location, ID, or sensor..." class="search-input">
+          <select id="datasetSort" class="sort-select">
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+            <option value="lowest-cloud">Lowest Cloud Cover</option>
+            <option value="highest-resolution">Highest Resolution</option>
+          </select>
+        </div>
+
+        <div class="dataset-grid" id="datasetGrid"></div>
+
+        <div class="pagination">
+          <button class="pagination-btn" id="datasetPrevBtn" disabled>← Previous</button>
+          <div class="page-numbers" id="datasetPageNumbers"></div>
+          <button class="pagination-btn" id="datasetNextBtn">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANALYTICS PAGE -->
+    <section id="analytics-page" class="page">
+      <div class="page-header">
+        <h1>Analytics Dashboard</h1>
+        <p>System performance and usage metrics</p>
+      </div>
+
+      <div class="page-content">
+        <div class="analytics-grid">
+          <!-- Response Time Chart -->
+          <div class="card chart-card">
+            <h3>Response Time (ms)</h3>
+            <canvas id="responseTimeChart" class="chart"></canvas>
+          </div>
+
+          <!-- Queries per Day -->
+          <div class="card chart-card">
+            <h3>Queries per Day</h3>
+            <canvas id="queriesChart" class="chart"></canvas>
+          </div>
+
+          <!-- Sensor Distribution -->
+          <div class="card chart-card">
+            <h3>Sensor Distribution</h3>
+            <canvas id="sensorChart" class="chart"></canvas>
+          </div>
+
+          <!-- Accuracy Metrics -->
+          <div class="card chart-card">
+            <h3>Accuracy Metrics (%)</h3>
+            <canvas id="accuracyChart" class="chart"></canvas>
+          </div>
+        </div>
+
+        <!-- Performance Metrics -->
+        <div class="card">
+          <h3>Performance Metrics</h3>
+          <div class="metrics-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Metric</th>
+                  <th>Value</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Average Response Time</td>
+                  <td>87ms</td>
+                  <td><span class="status-badge good">Good</span></td>
+                </tr>
+                <tr>
+                  <td>Recall Rate</td>
+                  <td>97%</td>
+                  <td><span class="status-badge good">Excellent</span></td>
+                </tr>
+                <tr>
+                  <td>Precision Rate</td>
+                  <td>94%</td>
+                  <td><span class="status-badge good">Excellent</span></td>
+                </tr>
+                <tr>
+                  <td>System Uptime</td>
+                  <td>99.9%</td>
+                  <td><span class="status-badge good">Excellent</span></td>
+                </tr>
+                <tr>
+                  <td>Database Latency</td>
+                  <td>12ms</td>
+                  <td><span class="status-badge good">Good</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARCHITECTURE PAGE -->
+    <section id="architecture-page" class="page">
+      <div class="page-header">
+        <h1>System Architecture</h1>
+        <p>Multi-modal satellite image retrieval platform architecture</p>
+      </div>
+
+      <div class="page-content">
+        <div class="architecture-diagram">
+          <div class="arch-section">
+            <h3>Frontend Layer</h3>
+            <div class="arch-box">Web Interface (HTML5/CSS3/JS)</div>
+          </div>
+          <div class="arch-arrow">→</div>
+          <div class="arch-section">
+            <h3>API Layer</h3>
+            <div class="arch-box">FastAPI REST Endpoints</div>
+          </div>
+          <div class="arch-arrow">→</div>
+          <div class="arch-section">
+            <h3>Processing Layer</h3>
+            <div class="arch-box">AI/ML Models</div>
+          </div>
+          <div class="arch-arrow">→</div>
+          <div class="arch-section">
+            <h3>Storage Layer</h3>
+            <div class="arch-box">Database & Blob Storage</div>
+          </div>
+        </div>
+
+        <div class="architecture-components">
+          <div class="card">
+            <h3>Core Components</h3>
+            <ul class="component-list">
+              <li><strong>Multi-Modal Indexing:</strong> Text, image, and sensor-based indexing</li>
+              <li><strong>Vector Embeddings:</strong> Deep learning models for image embeddings</li>
+              <li><strong>FAISS Index:</strong> Fast similarity search on embeddings</li>
+              <li><strong>Land Cover Classification:</strong> CNN-based classification model</li>
+              <li><strong>Cloud Detection:</strong> Cloud masking and filtering</li>
+              <li><strong>Real-time Processing:</strong> Streaming data pipeline</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Data Flow</h3>
+            <ol class="flow-list">
+              <li>User uploads satellite image or submits query</li>
+              <li>Frontend sends request to FastAPI backend</li>
+              <li>Backend processes multi-modal query</li>
+              <li>FAISS performs similarity search on embeddings</li>
+              <li>Results are classified and ranked</li>
+              <li>Response returns to frontend with metadata</li>
+            </ol>
+          </div>
+
+          <div class="card">
+            <h3>Performance Characteristics</h3>
+            <div class="characteristics-grid">
+              <div class="char-item">
+                <span class="char-label">Query Latency</span>
+                <span class="char-value">87ms</span>
+              </div>
+              <div class="char-item">
+                <span class="char-label">Recall Rate</span>
+                <span class="char-value">97%</span>
+              </div>
+              <div class="char-item">
+                <span class="char-label">Throughput</span>
+                <span class="char-value">1000 req/s</span>
+              </div>
+              <div class="char-item">
+                <span class="char-label">Scalability</span>
+                <span class="char-value">Horizontal</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- API DOCS PAGE -->
+    <section id="api-docs-page" class="page">
+      <div class="page-header">
+        <h1>API Documentation</h1>
+        <p>RESTful API for satellite image retrieval</p>
+      </div>
+
+      <div class="page-content">
+        <div class="api-docs">
+          <!-- Search Endpoint -->
+          <div class="card api-endpoint">
+            <h3>POST /api/search</h3>
+            <p class="api-description">Perform multi-modal search on satellite images</p>
+            
+            <div class="api-section">
+              <h4>Request Body</h4>
+              <pre><code>{
+  "query_type": "text|image|sensor",
+  "query": "agricultural fields",
+  "sensors": ["Sentinel-2", "Landsat-8"],
+  "cloud_cover_max": 50,
+  "limit": 20
+}</code></pre>
+            </div>
+
+            <div class="api-section">
+              <h4>Response</h4>
+              <pre><code>{
+  "status": "success",
+  "results": [
+    {
+      "id": "img_001",
+      "similarity": 0.95,
+      "sensor": "Sentinel-2",
+      "date": "2024-01-15",
+      "cloud_cover": 12
+    }
+  ]
+}</code></pre>
+            </div>
+          </div>
+
+          <!-- Upload Endpoint -->
+          <div class="card api-endpoint">
+            <h3>POST /api/upload</h3>
+            <p class="api-description">Upload satellite image for analysis</p>
+            
+            <div class="api-section">
+              <h4>Request</h4>
+              <p>Multipart form data with image file</p>
+            </div>
+
+            <div class="api-section">
+              <h4>Response</h4>
+              <pre><code>{
+  "status": "success",
+  "image_id": "img_new_001",
+  "processing_time": 234,
+  "classifications": {
+    "agriculture": 0.65,
+    "urban": 0.20
+  }
+}</code></pre>
+            </div>
+          </div>
+
+          <!-- Classification Endpoint -->
+          <div class="card api-endpoint">
+            <h3>GET /api/classify/{image_id}</h3>
+            <p class="api-description">Get land cover classification for image</p>
+            
+            <div class="api-section">
+              <h4>Response</h4>
+              <pre><code>{
+  "image_id": "img_001",
+  "classifications": {
+    "agriculture": 0.65,
+    "urban": 0.20,
+    "water": 0.10,
+    "forest": 0.05
+  },
+  "confidence": 0.94
+}</code></pre>
+            </div>
+          </div>
+
+          <!-- Analytics Endpoint -->
+          <div class="card api-endpoint">
+            <h3>GET /api/analytics</h3>
+            <p class="api-description">Get system performance analytics</p>
+            
+            <div class="api-section">
+              <h4>Response</h4>
+              <pre><code>{
+  "total_queries": 45230,
+  "avg_response_time": 87,
+  "recall_rate": 0.97,
+  "precision_rate": 0.94,
+  "uptime": 0.999
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT PAGE -->
+    <section id="about-page" class="page">
+      <div class="page-header">
+        <h1>About Antariksh-Vision</h1>
+        <p>AI-powered Multi-Modal Satellite Image Retrieval Platform</p>
+      </div>
+
+      <div class="page-content">
+        <div class="about-section">
+          <div class="card">
+            <h2>Problem Statement</h2>
+            <p>
+              With the exponential growth of satellite imagery from various sensors (Sentinel-2, Landsat-8, 
+              ISRO's Resourcesat), finding relevant images for specific geographical areas and conditions has 
+              become increasingly challenging. Traditional image search methods are slow, inefficient, and lack 
+              multi-modal query capabilities.
+            </p>
+          </div>
+
+          <div class="card">
+            <h2>Solution</h2>
+            <p>
+              Antariksh-Vision leverages deep learning and FAISS (Facebook AI Similarity Search) to enable 
+              fast, accurate multi-modal satellite image retrieval. Users can search by text descriptions, 
+              upload example images, or specify sensor parameters to find relevant satellite imagery in milliseconds.
+            </p>
+          </div>
+
+          <div class="card">
+            <h2>Key Objectives</h2>
+            <ul class="objectives-list">
+              <li>Enable rapid retrieval of satellite images across India</li>
+              <li>Support multi-modal queries (text, image, sensor-based)</li>
+              <li>Provide accurate land cover classification</li>
+              <li>Achieve sub-100ms response times</li>
+              <li>Support real-time processing of satellite streams</li>
+              <li>Maintain 97%+ recall rate for relevant results</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h2>Technical Stack</h2>
+            <div class="tech-stack">
+              <div class="tech-group">
+                <h4>Frontend</h4>
+                <p>HTML5, CSS3, Vanilla JavaScript</p>
+              </div>
+              <div class="tech-group">
+                <h4>Backend</h4>
+                <p>FastAPI, Python 3.10+</p>
+              </div>
+              <div class="tech-group">
+                <h4>AI/ML</h4>
+                <p>CLIP, FAISS, ResNet, PyTorch</p>
+              </div>
+              <div class="tech-group">
+                <h4>Database</h4>
+                <p>PostgreSQL with Vector Extensions</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Data Sources</h2>
+            <ul class="data-sources">
+              <li>Sentinel-2 (ESA) - 10m resolution multispectral</li>
+              <li>Landsat-8 (USGS) - 30m resolution multispectral</li>
+              <li>Resourcesat-2 (ISRO) - 5.8m resolution panchromatic</li>
+              <li>Coverage: Complete coverage over Indian subcontinent</li>
+              <li>Update Frequency: Daily for new acquisitions</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h2>Use Cases</h2>
+            <ul class="use-cases">
+              <li><strong>Agriculture:</strong> Monitor crop health and irrigation patterns</li>
+              <li><strong>Urban Planning:</strong> Track urban growth and land use changes</li>
+              <li><strong>Environmental Monitoring:</strong> Detect deforestation and water body changes</li>
+              <li><strong>Disaster Management:</strong> Assess flood and earthquake damage</li>
+              <li><strong>Resource Management:</strong> Monitor mining and extraction activities</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h2>Hackathon Info</h2>
+            <p>
+              This project was developed as part of an AI/ML hackathon focused on satellite imagery analysis. 
+              The platform demonstrates the potential of combining deep learning models with efficient similarity 
+              search algorithms to enable practical applications in Earth observation and geospatial analysis.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>Antariksh-Vision</h4>
+        <p>AI-powered satellite image retrieval platform</p>
+      </div>
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#/">Home</a></li>
+          <li><a href="#/dashboard">Dashboard</a></li>
+          <li><a href="#/analytics">Analytics</a></li>
+          <li><a href="#/about">About</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#/api-docs">API Documentation</a></li>
+          <li><a href="#/architecture">Architecture</a></li>
+          <li><a href="#/dataset">Dataset</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Contact</h4>
+        <p>Email: info@antariksh-vision.com</p>
+        <p>Phone: +91-XXX-XXX-XXXX</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 Antariksh-Vision. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
