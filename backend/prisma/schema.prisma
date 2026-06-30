@@ -1,0 +1,206 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  username  String   @unique
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  searches      Search[]
+  uploads       ImageUpload[]
+  favorites     Favorite[]
+  searchHistory SearchHistory[]
+  queries       Query[]
+
+  @@index([email])
+  @@index([username])
+}
+
+model SatelliteImage {
+  id             String   @id @default(cuid())
+  title          String
+  sensor         String   // Sentinel-2, Landsat-8, Resourcesat-2, etc.
+  date           DateTime
+  cloudCover     Float
+  coordinates    String   // "latitude°N/S, longitude°E/W"
+  latitude       Float
+  longitude      Float
+  resolution     String   // "10m", "30m", "5.8m"
+  landCover      String   // Agriculture, Urban, Water, Forest, etc.
+  imageUrl       String?
+  thumbnailUrl   String?
+  similarity     Float    @default(0.0)
+  
+  // Land cover classification probabilities
+  classificationAgriculture Float @default(0.0)
+  classificationUrban       Float @default(0.0)
+  classificationWater       Float @default(0.0)
+  classificationForest      Float @default(0.0)
+
+  // Relationships
+  searches      Search[]
+  favorites     Favorite[]
+  uploads       ImageUpload[]
+  analyticsPeriod AnalyticsPeriod[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([sensor])
+  @@index([landCover])
+  @@index([date])
+  @@index([coordinates])
+  @@fulltext([title])
+}
+
+model Search {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  query     String
+  filters   SearchFilter?
+  results   SearchResult[]
+
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([createdAt])
+}
+
+model SearchFilter {
+  id        String   @id @default(cuid())
+  searchId  String   @unique
+  search    Search   @relation(fields: [searchId], references: [id], onDelete: Cascade)
+  
+  sensorType      String?
+  cloudCoverMin   Float?
+  cloudCoverMax   Float?
+  landCoverType   String?
+  dateFrom        DateTime?
+  dateTo          DateTime?
+  similarityMin   Float?
+
+  createdAt DateTime @default(now())
+}
+
+model SearchResult {
+  id        String   @id @default(cuid())
+  searchId  String
+  search    Search   @relation(fields: [searchId], references: [id], onDelete: Cascade)
+  
+  imageId   String
+  image     SatelliteImage @relation(fields: [imageId], references: [id], onDelete: Cascade)
+  
+  rank      Int
+  score     Float
+
+  @@index([searchId])
+  @@index([imageId])
+}
+
+model ImageUpload {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  imageId   String
+  image     SatelliteImage @relation(fields: [imageId], references: [id], onDelete: Cascade)
+  
+  uploadedUrl String
+  status    String   @default("pending") // pending, processing, completed, failed
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@index([status])
+}
+
+model Favorite {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  imageId   String
+  image     SatelliteImage @relation(fields: [imageId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@unique([userId, imageId])
+  @@index([userId])
+}
+
+model SearchHistory {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  query     String
+  timestamp DateTime @default(now())
+
+  @@index([userId])
+  @@index([timestamp])
+}
+
+model Query {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  queryType String   // "text", "image", "sensor"
+  queryText String?
+  queryImage String?  // URL to uploaded image
+  
+  resultCount Int    @default(0)
+  responseTime Int   @default(0) // in milliseconds
+  
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([queryType])
+}
+
+model AnalyticsPeriod {
+  id        String   @id @default(cuid())
+  
+  period    String   // "daily", "weekly", "monthly"
+  date      DateTime
+  
+  totalImages    Int @default(0)
+  searchCount    Int @default(0)
+  avgResponseTime Float @default(0)
+  
+  topImage  String?
+  image     SatelliteImage? @relation(fields: [topImage], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+
+  @@unique([period, date])
+  @@index([date])
+}
+
+model SystemMetrics {
+  id        String   @id @default(cuid())
+  
+  totalImages      Int @default(0)
+  totalUsers       Int @default(0)
+  totalSearches    Int @default(0)
+  avgRecallRate    Float @default(0.97)
+  avgResponseTime  Float @default(87.0)
+  supportedModalities Int @default(4)
+
+  updatedAt DateTime @updatedAt
+}
