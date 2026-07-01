@@ -50,7 +50,8 @@ model SatelliteImage {
   classificationForest      Float @default(0.0)
 
   // Relationships
-  searches      Search[]
+  searchResults SearchResult[]
+  imageSearches ImageSearch[]
   favorites     Favorite[]
   uploads       ImageUpload[]
   analyticsPeriod AnalyticsPeriod[]
@@ -62,7 +63,7 @@ model SatelliteImage {
   @@index([landCover])
   @@index([date])
   @@index([coordinates])
-  @@fulltext([title])
+  @@index([title])
 }
 
 model Search {
@@ -73,6 +74,9 @@ model Search {
   query     String
   filters   SearchFilter?
   results   SearchResult[]
+  
+  // For tracking which satellite images were searched
+  imageSearches ImageSearch[]
 
   createdAt DateTime @default(now())
 
@@ -106,7 +110,23 @@ model SearchResult {
   
   rank      Int
   score     Float
+  
+  createdAt DateTime @default(now())
 
+  @@unique([searchId, rank])
+  @@index([searchId])
+  @@index([imageId])
+}
+
+model ImageSearch {
+  id        String   @id @default(cuid())
+  searchId  String
+  search    Search   @relation(fields: [searchId], references: [id], onDelete: Cascade)
+  
+  imageId   String
+  image     SatelliteImage @relation(fields: [imageId], references: [id], onDelete: Cascade)
+
+  @@unique([searchId, imageId])
   @@index([searchId])
   @@index([imageId])
 }
